@@ -436,7 +436,8 @@
 
     function createMannequin(color, heightCm, gender, name, role) {
         const group = new THREE.Group();
-        const h = heightCm * 0.01;
+        // 頭球の上端が入力身長に一致するよう、形・比率そのままで全体を縮小（従来の頭頂は入力身長の1.039倍）
+        const h = heightCm * 0.01 / 1.039;
         const bodyMat = new THREE.MeshPhongMaterial({ color: color, transparent: true, opacity: 0.85 });
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0x222222 });
 
@@ -519,7 +520,7 @@
         const activeArmIndex = isRight ? 1 : 0;
         const otherArmIndex = isRight ? 0 : 1;
 
-        const shoulderY_B = personB.position.y + (hB * 0.01 * 0.82);
+        const shoulderY_B = personB.position.y + (hB * 0.01 / 1.039 * 0.82); // 肩の高さは縮んだ体に合わせる（本棚は固定）
         const armLen_B = personB.userData.armLen;
         const dy_B = TOP_SHELF_HEIGHT - shoulderY_B;
         
@@ -528,7 +529,7 @@
             armAngle_B = Math.PI * 0.95;
         }
 
-        const shoulderY_A = personA.position.y + (hA * 0.01 * 0.82);
+        const shoulderY_A = personA.position.y + (hA * 0.01 / 1.039 * 0.82);
         const armLen_A = personA.userData.armLen;
         const dy_A = TOP_SHELF_HEIGHT - shoulderY_A;
         let armAngle_A = Math.asin(Math.max(-1, Math.min(1, dy_A / armLen_A))) + Math.PI / 2;
